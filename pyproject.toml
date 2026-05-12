@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guitar-transcriber"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "basic-pitch>=0.3",
+    "pretty_midi>=0.2",
+    "music21>=9",
+]
+
+[project.optional-dependencies]
+training = ["torch>=2.0", "lightning>=2.0", "mir_eval>=0.7", "pyyaml>=6"]
+dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10"]
+
+[project.scripts]
+guitar-transcribe = "inference.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["guitar_transcriber*", "models*", "inference*", "training*", "data*"]
+exclude = ["tests*", "plugin*", "docs*"]
