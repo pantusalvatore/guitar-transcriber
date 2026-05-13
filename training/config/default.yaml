@@ -1,0 +1,8 @@
+model: basic_pitch
+epochs: 10
+batch_size: 16
+learning_rate: 0.001
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  annotations_dir: data/annotations
